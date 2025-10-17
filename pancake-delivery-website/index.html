@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pancake Paradise - Premium Delivery</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-pancake"></i>
+                <span>Pancake Paradise</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Delicious Pancakes<br>Delivered Fresh</h1>
+                <p>Experience the perfect blend of tradition and innovation with our artisanal pancakes made fresh daily</p>
+                <button class="cta-button" onclick="scrollToMenu()">Order Now</button>
+            </div>
+            <div class="hero-pancake">
+                <div class="pancake-stack">
+                    <div class="pancake pancake-1"></div>
+                    <div class="pancake pancake-2"></div>
+                    <div class="pancake pancake-3"></div>
+                    <div class="pancake pancake-4"></div>
+                </div>
+            </div>
+        </div>
+        <div class="floating-elements">
+            <div class="floating-pancake"></div>
+            <div class="floating-pancake"></div>
+            <div class="floating-pancake"></div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2>Our Pancake Collection</h2>
+            <div class="menu-grid">
+                <div class="menu-item" data-pancake="classic">
+                    <div class="menu-image">
+                        <div class="pancake-preview classic"></div>
+                    </div>
+                    <h3>Classic Pancakes</h3>
+                    <p>Traditional fluffy pancakes with maple syrup</p>
+                    <div class="price">$8.99</div>
+                    <button class="add-to-cart" onclick="addToCart('classic', 8.99)">Add to Cart</button>
+                </div>
+
+                <div class="menu-item" data-pancake="chocolate">
+                    <div class="menu-image">
+                        <div class="pancake-preview chocolate"></div>
+                    </div>
+                    <h3>Chocolate Delight</h3>
+                    <p>Rich chocolate pancakes with chocolate chips</p>
+                    <div class="price">$10.99</div>
+                    <button class="add-to-cart" onclick="addToCart('chocolate', 10.99)">Add to Cart</button>
+                </div>
+
+                <div class="menu-item" data-pancake="berry">
+                    <div class="menu-image">
+                        <div class="pancake-preview berry"></div>
+                    </div>
+                    <h3>Berry Burst</h3>
+                    <p>Fresh berries and cream cheese filling</p>
+                    <div class="price">$12.99</div>
+                    <button class="add-to-cart" onclick="addToCart('berry', 12.99)">Add to Cart</button>
+                </div>
+
+                <div class="menu-item" data-pancake="savory">
+                    <div class="menu-image">
+                        <div class="pancake-preview savory"></div>
+                    </div>
+                    <h3>Savory Special</h3>
+                    <p>Bacon, cheese, and herbs pancake</p>
+                    <div class="price">$11.99</div>
+                    <button class="add-to-cart" onclick="addToCart('savory', 11.99)">Add to Cart</button>
+                </div>
+
+                <div class="menu-item" data-pancake="nutella">
+                    <div class="menu-image">
+                        <div class="pancake-preview nutella"></div>
+                    </div>
+                    <h3>Nutella Dream</h3>
+                    <p>Hazelnut spread with banana slices</p>
+                    <div class="price">$13.99</div>
+                    <button class="add-to-cart" onclick="addToCart('nutella', 13.99)">Add to Cart</button>
+                </div>
+
+                <div class="menu-item" data-pancake="protein">
+                    <div class="menu-image">
+                        <div class="pancake-preview protein"></div>
+                    </div>
+                    <h3>Protein Power</h3>
+                    <p>High-protein pancakes with Greek yogurt</p>
+                    <div class="price">$14.99</div>
+                    <button class="add-to-cart" onclick="addToCart('protein', 14.99)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be added here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: $<span id="cart-total">0.00</span></strong>
+            </div>
+            <button class="checkout-btn" onclick="proceedToCheckout()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Cart Button -->
+    <button class="cart-button" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cart-count">0</span>
+    </button>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Checkout</h2>
+                <span class="close" onclick="closeCheckout()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Delivery Address</label>
+                        <textarea id="address" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="payment">Payment Method</label>
+                        <select id="payment" required>
+                            <option value="">Select Payment Method</option>
+                            <option value="card">Credit/Debit Card</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="apple">Apple Pay</option>
+                            <option value="google">Google Pay</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="delivery-time">Delivery Time</label>
+                        <select id="delivery-time" required>
+                            <option value="">Select Delivery Time</option>
+                            <option value="30">30 minutes</option>
+                            <option value="45">45 minutes</option>
+                            <option value="60">1 hour</option>
+                            <option value="90">1.5 hours</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeCheckout()">Cancel</button>
+                <button class="confirm-btn" onclick="processPayment()">Confirm Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>About Pancake Paradise</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>We are passionate about creating the perfect pancake experience. Our recipes have been perfected over years, using only the finest ingredients and traditional cooking methods.</p>
+                    <p>Each pancake is made fresh to order, ensuring you get the best taste and texture every time. From classic favorites to innovative creations, we have something for everyone.</p>
+                </div>
+                <div class="about-features">
+                    <div class="feature">
+                        <i class="fas fa-leaf"></i>
+                        <h4>Fresh Ingredients</h4>
+                        <p>Only the finest, locally sourced ingredients</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-truck"></i>
+                        <h4>Fast Delivery</h4>
+                        <p>Hot and fresh delivery in 30-60 minutes</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-heart"></i>
+                        <h4>Made with Love</h4>
+                        <p>Every pancake is crafted with care and passion</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+1 (555) 123-4567</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@pancakeparadise.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Pancake Street, Food City</span>
+                    </div>
+                </div>
+                <div class="contact-hours">
+                    <h3>Opening Hours</h3>
+                    <p>Monday - Friday: 7:00 AM - 10:00 PM</p>
+                    <p>Saturday - Sunday: 8:00 AM - 11:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Pancake Paradise</h3>
+                    <p>Delicious pancakes delivered fresh to your door</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Pancake Paradise. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
